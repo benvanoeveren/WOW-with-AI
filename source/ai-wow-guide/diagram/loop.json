@@ -1,0 +1,433 @@
+{
+ "vb": [
+  1600,
+  880
+ ],
+ "kicker": "How I work with Claude · Guide §5.1 · the engine behind the self-learning WOW loop",
+ "title": "The engine: the loop at work",
+ "desc": "A Claude Code project as a loop: you give a goal, the coordinator splits it into parallel threads, threads write drafts, you approve on a decision card, versioned files are updated, lessons become project instructions and skills, and the next threads follow them. Project memory is shared in the background; running-wow-retros and a quarterly audit feed new drafts.",
+ "idle": [
+  "Click any shape, or press Play",
+  "Each step shows what happens and where it sits in the setup. Shape = kind of element, line style = how often it happens."
+ ],
+ "nodes": [
+  {
+   "id": "you",
+   "kind": "person",
+   "box": [
+    150,
+    430,
+    130,
+    130
+   ],
+   "fill": "#009C82",
+   "stroke": "#009C82",
+   "ink": "#FFFFFF",
+   "t": [
+    "You"
+   ],
+   "s": [
+    "goal, upload, tap"
+   ],
+   "p": "You state a goal or upload a document in the project chat, and approve proposals with one tap. Nothing else needs you.",
+   "src": "Guide §5.1"
+  },
+  {
+   "id": "coord",
+   "kind": "agent",
+   "box": [
+    430,
+    430,
+    260,
+    90
+   ],
+   "fill": "#337696",
+   "stroke": "#337696",
+   "ink": "#FFFFFF",
+   "t": [
+    "Coordinator"
+   ],
+   "s": [
+    "project chat"
+   ],
+   "p": "Scopes the goal, splits it into threads, follows up and brings decisions back to you as button cards.",
+   "src": "Guide §5.1.a"
+  },
+  {
+   "id": "threads",
+   "kind": "agent",
+   "box": [
+    760,
+    250,
+    260,
+    90
+   ],
+   "stack": 2,
+   "fill": "#337696",
+   "stroke": "#337696",
+   "ink": "#FFFFFF",
+   "t": [
+    "Threads"
+   ],
+   "s": [
+    "parallel, full tools"
+   ],
+   "p": "Each piece of work runs as its own cloud session, in parallel, with the shared project files.",
+   "src": "Guide §5.1.b"
+  },
+  {
+   "id": "drafts",
+   "kind": "file",
+   "box": [
+    1100,
+    250,
+    240,
+    100
+   ],
+   "fill": "#FFFFFF",
+   "stroke": "#212B2C",
+   "ink": "#212B2C",
+   "t": [
+    "drafts/"
+   ],
+   "s": [
+    "proposed changes"
+   ],
+   "p": "Threads never edit live files. They draft in drafts/ and verify facts against dated sources first.",
+   "src": "Project instructions rules 2 and 4"
+  },
+  {
+   "id": "gate",
+   "kind": "gate",
+   "box": [
+    1390,
+    430,
+    230,
+    190
+   ],
+   "fill": "#212B2C",
+   "stroke": "#212B2C",
+   "ink": "#FFFFFF",
+   "t": [
+    "Your tap"
+   ],
+   "s": [
+    "decision card"
+   ],
+   "p": "One question at a time, with a recommended option. Live files change only after your explicit yes.",
+   "src": "Project instructions rules 5 and 9"
+  },
+  {
+   "id": "files",
+   "kind": "file",
+   "box": [
+    1100,
+    620,
+    270,
+    120
+   ],
+   "stack": 2,
+   "fill": "#FFFFFF",
+   "stroke": "#212B2C",
+   "ink": "#212B2C",
+   "t": [
+    "Versioned files"
+   ],
+   "s": [
+    "setup, guide, deck, skills",
+    "vX.Y + changelog"
+   ],
+   "p": "The live doc gets a new version, a changelog row and an updated review date. Skills are saved to your account and copied to skills/.",
+   "src": "Project instructions rule 5"
+  },
+  {
+   "id": "rules",
+   "kind": "rule",
+   "box": [
+    760,
+    620,
+    270,
+    110
+   ],
+   "fill": "#85CEE4",
+   "stroke": "#85CEE4",
+   "ink": "#212B2C",
+   "t": [
+    "Instructions",
+    "+ skills"
+   ],
+   "s": [],
+   "p": "Lessons become project instructions or skills, so every future thread follows them without being told again.",
+   "src": "Guide §5.1.d, §3.2.g"
+  },
+  {
+   "id": "memory",
+   "kind": "store",
+   "box": [
+    430,
+    700,
+    240,
+    120
+   ],
+   "fill": "#C6C5BF",
+   "stroke": "#C6C5BF",
+   "ink": "#212B2C",
+   "t": [
+    "Project memory"
+   ],
+   "s": [
+    "background"
+   ],
+   "p": "Every thread reads and adds to one shared memory: preferences, who to ask, pointers. Decisions still live in versioned files.",
+   "src": "Setup §2.2"
+  },
+  {
+   "id": "retro",
+   "kind": "agent",
+   "box": [
+    1100,
+    80,
+    330,
+    76
+   ],
+   "fill": "#FFFFFF",
+   "stroke": "#337696",
+   "dash": true,
+   "ink": "#212B2C",
+   "t": [
+    "running-wow-retros"
+   ],
+   "s": [
+    "+ audit · thread end · quarterly"
+   ],
+   "p": "At the end of a thread running-wow-retros routes lessons to their home; every quarter a maintaining-project-context audit checks for staleness and bloat. Both only propose drafts.",
+   "src": "Setup §3.1–3.2"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "you",
+   "to": "coord",
+   "d": "M215 430 H295",
+   "label": "goal",
+   "lpos": [
+    255,
+    415
+   ]
+  },
+  {
+   "id": "e2",
+   "from": "coord",
+   "to": "threads",
+   "d": "M430 385 V250 H625",
+   "label": "splits",
+   "lpos": [
+    530,
+    238
+   ]
+  },
+  {
+   "id": "e3",
+   "from": "threads",
+   "to": "drafts",
+   "d": "M890 250 H975",
+   "label": "writes",
+   "lpos": [
+    932,
+    238
+   ]
+  },
+  {
+   "id": "e4",
+   "from": "drafts",
+   "to": "gate",
+   "d": "M1220 250 H1390 V330",
+   "label": "proposes",
+   "lpos": [
+    1300,
+    238
+   ]
+  },
+  {
+   "id": "e5",
+   "from": "gate",
+   "to": "files",
+   "d": "M1390 525 V620 H1240",
+   "label": "after yes",
+   "lpos": [
+    1400,
+    600
+   ],
+   "anchor": "start"
+  },
+  {
+   "id": "e6",
+   "from": "files",
+   "to": "rules",
+   "d": "M965 620 H900",
+   "label": "lessons",
+   "lpos": [
+    932,
+    605
+   ]
+  },
+  {
+   "id": "e7",
+   "from": "rules",
+   "to": "threads",
+   "d": "M760 565 V300",
+   "label": "next threads follow",
+   "lpos": [
+    772,
+    440
+   ],
+   "anchor": "start"
+  },
+  {
+   "id": "e8",
+   "from": "memory",
+   "to": "threads",
+   "style": "dot",
+   "both": true,
+   "d": "M550 720 H600 V280 H625",
+   "label": "reads and adds",
+   "lpos": [
+    588,
+    560
+   ],
+   "anchor": "end"
+  },
+  {
+   "id": "e9",
+   "from": "threads",
+   "to": "retro",
+   "style": "dash",
+   "d": "M760 200 V80 H930",
+   "label": "at wrap-up",
+   "lpos": [
+    772,
+    140
+   ],
+   "anchor": "start"
+  },
+  {
+   "id": "e10",
+   "from": "retro",
+   "to": "drafts",
+   "style": "dash",
+   "d": "M1100 118 V195",
+   "label": "proposes",
+   "lpos": [
+    1112,
+    165
+   ],
+   "anchor": "start"
+  }
+ ],
+ "steps": [
+  {
+   "n": [
+    "you",
+    "coord"
+   ],
+   "e": [
+    "e1"
+   ],
+   "t": "You state a goal",
+   "p": "Upload a doc or describe the outcome in the project chat.",
+   "src": "Guide §5.1"
+  },
+  {
+   "n": [
+    "coord",
+    "threads"
+   ],
+   "e": [
+    "e2"
+   ],
+   "t": "The coordinator splits the work",
+   "p": "Each piece becomes its own thread, running in parallel.",
+   "src": "Guide §5.1.a–b"
+  },
+  {
+   "n": [
+    "threads",
+    "drafts",
+    "memory"
+   ],
+   "e": [
+    "e3",
+    "e8"
+   ],
+   "t": "Threads draft, never overwrite",
+   "p": "Work lands in drafts/, with facts checked against dated sources. Threads share project memory in the background.",
+   "src": "Rules 2 and 4"
+  },
+  {
+   "n": [
+    "drafts",
+    "gate"
+   ],
+   "e": [
+    "e4"
+   ],
+   "t": "You decide with one tap",
+   "p": "A decision card with a recommended option; one question at a time.",
+   "src": "Rule 9"
+  },
+  {
+   "n": [
+    "gate",
+    "files"
+   ],
+   "e": [
+    "e5"
+   ],
+   "t": "Live files get a new version",
+   "p": "New vX.Y, changelog row, review date. Skills are saved to your account.",
+   "src": "Rule 5"
+  },
+  {
+   "n": [
+    "files",
+    "rules"
+   ],
+   "e": [
+    "e6"
+   ],
+   "t": "Lessons become rules",
+   "p": "What worked is written into project instructions or a skill.",
+   "src": "Guide §3.2.g"
+  },
+  {
+   "n": [
+    "rules",
+    "threads"
+   ],
+   "e": [
+    "e7"
+   ],
+   "t": "The next threads start smarter",
+   "p": "Every new thread follows the updated rules, and the loop repeats.",
+   "src": "Guide §5.1.d"
+  },
+  {
+   "n": [
+    "threads",
+    "retro",
+    "drafts"
+   ],
+   "e": [
+    "e9",
+    "e10"
+   ],
+   "t": "Retro and audit keep it lean",
+   "p": "running-wow-retros at thread end and a quarterly audit propose new drafts, which go through the same tap.",
+   "src": "Setup §3.1–3.2"
+  }
+ ],
+ "extra": [
+  "<g transform=\"translate(40,800)\"><text class=\"lgh\" x=\"0\" y=\"0\">Legend</text><circle cx=\"12\" cy=\"28\" r=\"10\" fill=\"#009C82\"/><text class=\"lg\" x=\"30\" y=\"33\">person</text><rect x=\"100\" y=\"18\" width=\"40\" height=\"20\" rx=\"10\" fill=\"#337696\"/><text class=\"lg\" x=\"148\" y=\"33\">Claude agent</text><path d=\"M265 18 H295 L305 28 V38 H265 Z\" fill=\"#fff\" stroke=\"#212B2C\" stroke-width=\"2\"/><text class=\"lg\" x=\"313\" y=\"33\">file</text><path d=\"M370 16 L384 28 L370 40 L356 28 Z\" fill=\"#212B2C\"/><text class=\"lg\" x=\"392\" y=\"33\">decision</text><rect x=\"470\" y=\"18\" width=\"34\" height=\"20\" rx=\"4\" fill=\"#85CEE4\"/><text class=\"lg\" x=\"512\" y=\"33\">rules</text><path d=\"M570 22 A15 5 0 0 1 600 22 V36 A15 5 0 0 1 570 36 Z\" fill=\"#C6C5BF\"/><text class=\"lg\" x=\"608\" y=\"33\">store</text><line x1=\"680\" y1=\"28\" x2=\"730\" y2=\"28\" stroke=\"#8E9798\" stroke-width=\"3\"/><text class=\"lg\" x=\"738\" y=\"33\">every time</text><line x1=\"840\" y1=\"28\" x2=\"890\" y2=\"28\" stroke=\"#8E9798\" stroke-width=\"3\" stroke-dasharray=\"10 7\"/><text class=\"lg\" x=\"898\" y=\"33\">periodic</text><line x1=\"985\" y1=\"28\" x2=\"1035\" y2=\"28\" stroke=\"#8E9798\" stroke-width=\"3\" stroke-dasharray=\"2 6\" stroke-linecap=\"round\"/><text class=\"lg\" x=\"1043\" y=\"33\">background</text></g>"
+ ]
+}

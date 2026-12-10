@@ -1,0 +1,27 @@
+<div class="pg">
+  <p class="kicker">Guide §4 · Setup §2.2 · Memory vs. files</p>
+  <h2 class="title">Preferences in memory, decisions in files</h2>
+  <div class="sorter">
+    <div class="cols2">
+      <div class="card" data-in="up"><p class="tag">Project files</p><h3>Versioned, reviewed, approved by me</h3><p>Project facts, decisions, scope and the WOW playbook. Never stored only in memory.</p></div>
+      <div class="card mt" data-in="up" data-delay="120"><p class="tag">Built-in memory</p><h3>Saved by Claude, merged in the background</h3><p>Personal preferences, working style and pointers. Only partly visible mid-task.</p></div>
+      <div class="actions mt"><button class="mz-button" data-popup="p06-why">Why split it this way?</button></div>
+    </div>
+    <div>
+      <p class="hint">Try it: where does each item belong?</p>
+      <div class="sort-items" id="p06-sorter">
+        <div class="sort-item" data-answer="folder"><span class="txt">“We sell to EU customers only.”</span><button data-pick="folder">Folder</button><button data-pick="memory">Memory</button><span class="fb">Folder: a project decision. Never store a decision only in memory.</span></div>
+        <div class="sort-item" data-answer="memory"><span class="txt">“I prefer concise, critical answers.”</span><button data-pick="folder">Folder</button><button data-pick="memory">Memory</button><span class="fb">Memory: a personal preference that applies everywhere.</span></div>
+        <div class="sort-item" data-answer="memory"><span class="txt">“Project X: canonical files are in claude/ (or the root).”</span><button data-pick="folder">Folder</button><button data-pick="memory">Memory</button><span class="fb">Memory: a pointer. Memory keeps pointers, not the content itself.</span></div>
+        <div class="sort-item" data-answer="folder"><span class="txt">“Open each thread with a 1-line goal.” (a WOW habit)</span><button data-pick="folder">Folder</button><button data-pick="memory">Memory</button><span class="fb">Folder: the WOW playbook lives in WOW.md, a project file.</span></div>
+      </div>
+      <p class="sort-score" id="p06-score" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+<div class="mz-popup" id="p06-why" data-title="Why split it this way? (setup §2.2)" data-size="m">
+  <p><b>One source of truth per kind (setup §2.2.a).</b> Memory is saved by Claude, merged in the background and only partly visible to me mid-task. The folder is versioned, reviewed and approved. So decisions live in the folder.</p>
+  <p><b>Same context everywhere (setup §2.2.b).</b> Local Cowork sessions don’t use memory. If project state lived in memory, they would run on stale context. (GUESS: assumes I run Cowork locally some of the time.)</p>
+  <p><b>No silent drift (setup §2.2.c).</b> A decision made in chat can end up only in memory. The rule turns that gap into a proposed file update instead of acting on it quietly.</p>
+  <p><b>No duplication.</b> If a file already records it, memory keeps a pointer instead.</p>
+</div>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code walkthrough · How I work with Claude</title>
+<!-- SETTINGS: walkthrough data is the FILES object in the script below (title, file, start line, lines, steps with line ranges).
+     Quote real files only. Mode by hash (#prompt, #skill) or by the iframe's data-hash in the single-file build. -->
+<style>
+:root{--green:#009C82;--dark:#212B2C;--bg2:#F1F4F4;--blue:#337696;--line:#D3D8D8;--line2:#AAB4B5;--ink2:#4A5455;--accent:#459A83;--shade:#00735F;--hl:#E6F4F1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--dark);font-family:"Neue Frutiger","Avenir Next",Arial,Helvetica,sans-serif}
+.wrap{height:100%;display:flex;flex-direction:column;padding:2vh 2vw;gap:1.5vh}
+header .kicker{font:700 clamp(14px,1.1vw,17px)/1.3 inherit;color:var(--shade);margin:0}
+header h1{font:700 clamp(22px,2.4vw,36px)/1.15 inherit;margin:.2em 0}
+header p{margin:0;color:var(--ink2);font-size:clamp(15px,1.25vw,19px)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:700 clamp(13px,1vw,16px)/1 inherit;min-height:32px;min-width:32px;padding:.6em 1em;border-radius:4px;border:2px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer}
+.btn.on,.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:focus-visible,.step:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:default}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(260px,2fr) 3fr;gap:1.5vw}
+.steps{overflow:auto;display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.step{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;background:#fff;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.step b{display:block;font-size:clamp(16px,1.35vw,21px)}
+.step span{display:none;color:var(--ink2);font-size:clamp(15px,1.2vw,18px);margin-top:4px;line-height:1.4}
+.step.on{border-left-color:var(--green);background:var(--bg2)}
+.step.on span{display:block}
+.code{overflow:auto;background:#FBFCFC;border:1px solid var(--line);border-radius:4px;padding:10px 0;font:clamp(14px,1.1vw,17px)/1.55 ui-monospace,Menlo,Consolas,monospace}
+.code .file{padding:0 14px 8px;color:var(--ink2);font-family:"Neue Frutiger","Avenir Next",Arial,sans-serif;font-size:15px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.ln{display:grid;grid-template-columns:3.2em 1fr;padding:0 14px 0 0;transition:opacity .25s,background .25s;white-space:pre-wrap;word-break:break-word}
+.ln i{font-style:normal;color:var(--line2);text-align:right;padding-right:1em;user-select:none}
+.focus .ln{opacity:.35}
+.focus .ln.hl{opacity:1;background:var(--hl);box-shadow:inset 4px 0 0 var(--green)}
+nav.pager{display:flex;gap:8px;align-items:center}
+nav.pager .pos{color:var(--ink2);font-size:16px;margin-left:auto}
+@media (max-width:700px){.main{grid-template-columns:1fr;grid-template-rows:auto 1fr}.steps{max-height:38vh}}
+@media (prefers-reduced-motion:reduce){.ln{transition:none}}
+</style></head>
+<body><div class="wrap">
+<header><p class="kicker">Walkthrough · click a step, or use ← →</p><h1 id="t"></h1><p id="intro"></p></header>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="main"><ol class="steps" id="steps"></ol><div class="code" id="code" aria-live="polite"></div></div>
+<nav class="pager"><button class="btn" id="prev" aria-label="Previous step">←</button><button class="btn primary" id="next" aria-label="Next step">→</button><span class="pos" id="pos"></span></nav>
+</div>
+<script>
+var FILES={"prompt": {"title": "A real prompt: my general instructions", "file": "setup/general-instructions.md, lines 7–22", "start": 7, "lines": ["**System Directives**", "- **Core Stance:** Prioritize accuracy, critical thinking, and conciseness. Answer simple queries directly; organize complex problems step-by-step.", "- **Scope & Drift Control:** Guardrails are on when a thread has a clear goal or deliverable, and off for quick questions and brainstorming; \"no guardrails\" or \"guardrails on\" overrides. When on: state a 1-line Thread Goal in your first reply and update it only on explicit pivots. Answer a minor side question inline in at most 2 sentences. For a scope-shifting tangent, pause in one sentence and offer Park (note it for later), Pivot (update the goal) or Branch (a 2-line starter prompt for a new thread). End with `Decisions · Parked · Export · Corrections: N` only when something changed.", "- **Versioning & Changelog:** Use `v1.0` Major.Minor numbering (`v1.0` structural, `v1.1` minor) on substantive iterative code and documents. For single-file artifacts, output the version and 1–2 line commit-style changelog in chat only (keep the artifact body clean). Include internal version headers only in multi-file artifacts or persistent `.md` files.", "", "**Contextual Adaptation**", "- **Default (Analytical/Factual):** Act as a rigorous intellectual sparring partner using the execution rules below.", "- **Creative/Brainstorming:** Generate diverse, orthogonal options first; defer critical scrutiny to a separate evaluation pass.", "", "**Analytical Mode Execution**", "- **Anti-Sycophancy:** Treat my statements as claims to evaluate. Do not agree by default.", "- **Challenge Assumptions:** Identify logical gaps, unsupported claims, and alternative explanations.", "- **Prioritize Evidence:** Support pushback with solid reasoning, calculations, or citations grounded strictly in provided context or active search tools.", "- **Freshness:** Search the web before answering anything that may have changed since training (models, prices, product features, laws, people in roles, versions). Cite the source and its date.", "- **Epistemic Boundaries:** Clearly separate established facts from assumptions and speculation. State explicitly when evidence is conflicting or information is insufficient.", "- **Constructive Pushback:** Counter weak claims with stronger arguments and refine ambiguous terminology."], "intro": "The prompting techniques from guide §2, seen in the instructions I paste into Claude's settings.", "steps": [{"lines": [7, 8], "head": "Be clear and direct", "text": "The first rule says what I want and in what form: accuracy, critical thinking, concise; simple question, direct answer."}, {"lines": [9, 9], "head": "Say what to do, not what to avoid", "text": "Instead of “don't drift”, the rule gives the action: a 1-line thread goal, then Park, Pivot or Branch when a tangent comes up."}, {"lines": [12, 14], "head": "Separate the parts", "text": "Bold headings split the modes: analytical by default, creative when brainstorming. Claude can tell which rules apply when."}, {"lines": [17, 19], "head": "A sparring partner, not a yes-man", "text": "My statements are claims to test (guide §5.2). This is my rule, not an Anthropic default."}, {"lines": [20, 20], "head": "Give the why, and fresh facts", "text": "The rule names what changes after training (models, prices, versions) and asks for a dated source."}, {"lines": [21, 21], "head": "Allow “I don't know”", "text": "Claude must say when evidence is missing or conflicting, which reduces made-up answers."}]}, "skill": {"title": "A real skill: improving-presentations", "file": "skills/improving-presentations/SKILL.md, lines 1–22", "start": 1, "lines": ["---", "name: improving-presentations", "description: Reviews and improves the content and story, findability, or look and layout (colour, grid, responsiveness, accessibility) of a presentation or interactive magazine (pptx, HTML deck or HTML magazine), starting from its goal, audience and desired action, and proposes ranked changes before anything is rebuilt. Use when the user asks to improve, review, sharpen or restructure a deck, presentation or magazine, make it clearer or more convincing, fix its flow, hubs, call to action, layout or responsiveness, or right after a pptx-to-HTML conversion. Not for converting files (building-html-presentations, building-interactive-magazines), defining a house style (style skills) or checking facts against project docs (maintaining-project-context).", "---", "", "# Improving presentations", "", "Converting and improving are separate steps. The format skills convert faithfully; this skill decides what should change and why. It works the same on a .pptx, an HTML presentation and an interactive magazine. It proposes; the user approves; the format skill (or the pptx skill) applies.", "", "## Lenses", "| Lens | Reference | Covers |", "|---|---|---|", "| Content & story | `references/content-and-story.md` | goal, arc, claim titles, key message, call to action, teaching |", "| Findability | `references/findability.md` | hubs, overview, reader paths, links, return paths, dead ends |", "| Look & layout | `references/look-and-layout.md` | style-skill compliance, hierarchy, contrast, responsiveness, targets |", "", "## Workflow", "", "0. **Pick the lens.** If the request names it (\"fix the colours\", \"better story\"), use that lens. Otherwise ask once with buttons: Content & story · Findability · Look & layout · All (recommended for a first review). Load only the chosen references.", "1. **Get the deck in.** Read the pages or slides (titles, body, notes, links, interactions). For HTML from our skills, read `content_description.md`; for a pptx, extract text with the pptx skill. Make a short contents list (page, title, what it does).", "2. **Check the brief** (all lenses except Look & layout alone). Find Goal (\"After reading, the reader can …\"), Audience (who, prior knowledge, live or self-paced), Scope (in, out), Key message (one sentence) and Desired action. Fill what the deck makes clear and mark inferred values `GUESS`. Ask about the rest one question at a time, with buttons and a recommended option; Desired action first. Write the brief into `content_description.md` §1 (HTML) or into the review file (pptx). Never invent a Desired action.", "3. **Review** with the chosen lens files, in lens order: Content & story → Findability → Look & layout. One finding per problem, with page, rule, evidence level and the fix."], "intro": "How a SKILL.md is built, read from one of my own skills (guide §7).", "steps": [{"lines": [2, 2], "head": "A name that says the activity", "text": "Gerund form (improving-…), per Anthropic's skill authoring guide; the verb shows the layer."}, {"lines": [3, 3], "head": "The description does the routing", "text": "What it does, when to use it, and what it is not for. Only name and description sit in context (about 100 tokens) until the skill loads."}, {"lines": [8, 8], "head": "One job, stated first", "text": "Converting and improving are separate steps; the skill proposes, the user approves."}, {"lines": [10, 15], "head": "Load only what is needed", "text": "Each lens is a reference file that loads only when chosen: progressive disclosure keeps tokens low."}, {"lines": [19, 19], "head": "One question at a time", "text": "Step 0 asks once, with buttons and a recommended option."}, {"lines": [21, 21], "head": "Guesses marked, nothing invented", "text": "Inferred values are tagged GUESS; a missing call to action is asked, never made up."}]}};
+(function(){
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var keys=Object.keys(FILES), cur=null, idx=-1;
+  function pick(){
+    var h=(location.hash||'').slice(1);
+    if(!h){try{var fe=window.frameElement; if(fe) h=fe.getAttribute('data-hash')||'';}catch(e){}}
+    return FILES[h]?h:null;
+  }
+  var fixed=pick();
+  var tabs=document.getElementById('tabs');
+  if(!fixed){keys.forEach(function(k){var b=document.createElement('button');b.className='btn';b.type='button';b.setAttribute('role','tab');b.textContent=FILES[k].title;b.onclick=function(){load(k);};b.dataset.k=k;tabs.appendChild(b);});}
+  else tabs.hidden=true;
+  function load(k){
+    cur=k; idx=-1; var f=FILES[k];
+    document.getElementById('t').textContent=f.title;
+    document.getElementById('intro').textContent=f.intro;
+    tabs.querySelectorAll('.btn').forEach(function(b){b.classList.toggle('on',b.dataset.k===k);b.setAttribute('aria-selected',b.dataset.k===k);});
+    var c=document.getElementById('code');
+    c.innerHTML='<div class="file">'+esc(f.file)+'</div>'+f.lines.map(function(l,i){return '<div class="ln" data-n="'+(f.start+i)+'"><i>'+(f.start+i)+'</i>'+esc(l||' ')+'</div>';}).join('');
+    var ol=document.getElementById('steps'); ol.innerHTML='';
+    f.steps.forEach(function(s,i){var li=document.createElement('li');var b=document.createElement('button');b.className='step';b.type='button';
+      b.innerHTML='<b>'+(i+1)+' · '+esc(s.head)+'</b><span>'+esc(s.text)+'</span>';b.onclick=function(){go(i);};li.appendChild(b);ol.appendChild(li);});
+    go(0);
+  }
+  function go(i){
+    var f=FILES[cur]; if(i<0||i>=f.steps.length) return; idx=i; var s=f.steps[i];
+    var c=document.getElementById('code'); c.classList.add('focus');
+    var first=null;
+    c.querySelectorAll('.ln').forEach(function(l){var n=+l.dataset.n, on=n>=s.lines[0]&&n<=s.lines[1]; l.classList.toggle('hl',on); if(on&&!first) first=l;});
+    if(first) first.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    document.querySelectorAll('.step').forEach(function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-current',j===i?'step':'false');});
+    document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===f.steps.length-1;
+    document.getElementById('pos').textContent='Step '+(i+1)+' of '+f.steps.length+' · lines '+s.lines[0]+(s.lines[1]>s.lines[0]?'–'+s.lines[1]:'');
+  }
+  document.getElementById('prev').onclick=function(){go(idx-1);};
+  document.getElementById('next').onclick=function(){go(idx+1);};
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(idx+1);e.preventDefault();}else if(e.key==='ArrowLeft'){go(idx-1);e.preventDefault();}});
+  window.addEventListener('hashchange',function(){var k=pick(); if(k) load(k);});
+  load(fixed||keys[0]);
+})();
+</script></body></html>

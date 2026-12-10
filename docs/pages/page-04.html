@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>How I work with Claude – Prompting techniques</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-mz-role="page" data-index="4" data-total="30" data-shell="../index.html" data-motion="calm" data-cues="pulse" class="mz-layout-canvas">
+<div class="mz-page page-04">
+<div class="pg">
+  <p class="kicker">Guide §2 · Prompting techniques</p>
+  <h2 class="title">Say what you want, and why</h2>
+  <p class="hint">Open a technique. Source: Anthropic, Prompting best practices (consulted 2026-12-05); test each on your own task.</p>
+  <div class="row">
+    <div class="mz-accordion" data-single>
+      <div class="mz-acc-item mz-open"><button class="mz-acc-head">Be clear and direct</button><div class="mz-acc-body"><p>Say exactly what you want and in what form. Anthropic’s test: would a colleague with no context understand your prompt?</p></div></div>
+      <div class="mz-acc-item"><button class="mz-acc-head">Give the why</button><div class="mz-acc-body"><p>Explain why a rule matters (“this is read aloud, so no ellipses”). Claude generalises from the reason.</p></div></div>
+      <div class="mz-acc-item"><button class="mz-acc-head">Show examples</button><div class="mz-acc-body"><p>3 to 5 varied examples of the output you want beat a long description.</p></div></div>
+      <div class="mz-acc-item"><button class="mz-acc-head">Separate the parts</button><div class="mz-acc-body"><p>Mark instructions, context and input apart, with headings or tags such as &lt;context&gt;.</p></div></div>
+      <div class="mz-acc-item"><button class="mz-acc-head">Long material first</button><div class="mz-acc-body"><p>Put long documents above your question; Anthropic reports up to 30% better answers in tests. Ask for quotes before the answer.</p></div></div>
+      <div class="mz-acc-item"><button class="mz-acc-head">Say what to do, not what to avoid</button><div class="mz-acc-body"><p>“Write flowing paragraphs” works better than “no bullet points”.</p></div></div>
+    </div>
+    <div class="mz-accordion" data-single>
+      <div class="mz-acc-item mz-open"><button class="mz-acc-head">Ask for action when you want action</button><div class="mz-acc-body"><p>“Can you suggest changes?” gets suggestions; “Change this” gets edits.</p></div></div>
+      <div class="mz-acc-item"><button class="mz-acc-head">Allow “I don’t know”</button><div class="mz-acc-body"><p>Explicit permission to say information is missing reduces made-up answers (Anthropic, Reduce hallucinations).</p></div></div>
+      <div class="mz-acc-item"><button class="mz-acc-head">Don’t shout</button><div class="mz-acc-body"><p>Newer models follow instructions closely; “CRITICAL: you MUST” can overtrigger. “Use X when…” is enough.</p></div></div>
+      <div class="mz-acc-item"><button class="mz-acc-head">Mark guesses, one question at a time</button><div class="mz-acc-body"><p>My practice (WOW.md): Claude labels assumptions GUESS and asks the most decisive question first. Plausible.</p></div></div>
+      <div class="mz-acc-item"><button class="mz-acc-head">Save the prompt that worked</button><div class="mz-acc-body"><p>My practice: when a long back-and-forth ends well, ask “which prompt would have produced this directly?” and keep it; make it a skill after a second use. Plausible.</p></div></div>
+    </div>
+  </div>
+  <p class="why"><button class="mz-button mz-cue" data-popup="p04-walk">See them in a real prompt</button> Role prompts (guide §2.l): my skills use a domain anchor (domain, framework, criteria, audience) instead of an expert persona; personas alone did not improve accuracy in one study (Zheng et al., 2024).</p>
+</div>
+<div class="mz-popup" id="p04-walk" data-title="Prompting techniques in my general instructions" data-size="l">
+  <!-- embedded tool: tools/code-walkthrough/ (mode #prompt; see its README) -->
+  <iframe class="walk-embed" src="../tools/code-walkthrough/index.html#prompt" title="Walkthrough: prompting techniques in my general instructions" loading="lazy"></iframe>
+</div>
+</div>
+<script src="../controls.js"></script>
+</body>
+</html>

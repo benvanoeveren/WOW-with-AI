@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>How I work with Claude – Models and fresh facts</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-mz-role="page" data-index="10" data-total="30" data-shell="../index.html" data-motion="calm" data-cues="pulse" class="mz-layout-canvas">
+<div class="mz-page page-10">
+<div class="pg">
+  <p class="kicker">§7 · Model choice &amp; §8 · Stale facts</p>
+  <h2 class="title">Right model, fresh facts</h2>
+  <p class="hint">Pick a task to see which model fits (as of 2026-12).</p>
+  <div class="picker" id="p11-picker">
+    <button data-model="opus">Analysis or writing</button>
+    <button data-model="opus">Coding or agentic work</button>
+    <button data-model="fable">Hardest reasoning</button>
+    <button data-model="sonnet">Routine, needs speed</button>
+    <button data-model="haiku">Classify, extract, reformat</button>
+  </div>
+  <div class="models" id="p11-models">
+    <div class="model" data-model="opus"><p class="tag">Default</p><h3>Opus 5.5</h3><p>Most work: analysis, writing, coding, agentic tasks.</p></div>
+    <div class="model" data-model="fable"><p class="tag">Deepest</p><h3>Fable 5.2</h3><p>Hardest reasoning or long multi-step work where Opus falls short.</p></div>
+    <div class="model" data-model="sonnet"><p class="tag">Faster</p><h3>Sonnet 5.5</h3><p>Faster turnaround on routine tasks.</p></div>
+    <div class="model" data-model="haiku"><p class="tag">Quickest</p><h3>Haiku 5.5</h3><p>Quick, bulk or simple tasks.</p></div>
+  </div>
+  <div class="freshness">
+    <p>Knowledge stops at the training cutoff. The Freshness rule makes search the default, and any model, price, version, feature or person in a role needs a dated source (§8).</p>
+    <button class="mz-button" data-popup="p11-notes">Two caveats</button>
+  </div>
+</div>
+<div class="mz-popup" id="p11-notes" data-title="Caveats (§7.a–b, both GUESS)" data-size="s">
+  <p>Turn on extended thinking for multi-step analysis; leave it off for quick lookups. Assumes my plan exposes the toggle.</p>
+  <p>Higher tiers use plan limits faster; drop a tier for long routine threads. Exact limits vary by plan.</p>
+  <p>The table drifts as models ship, so it is checked at every review.</p>
+</div>
+</div>
+<script src="../controls.js"></script>
+</body>
+</html>

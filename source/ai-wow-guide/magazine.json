@@ -1,0 +1,171 @@
+{
+ "title": "How I work with Claude",
+ "lang": "en",
+ "slug": "ai-wow-guide",
+ "options": {
+  "layout": "canvas",
+  "output": "folder",
+  "nav": "menu",
+  "transition": "slide",
+  "interactivity": "auto",
+  "cues": "pulse",
+  "motion": "calm",
+  "design": "refresh",
+  "progress": "both"
+ },
+ "pages": [
+  {
+   "src": "pages/01-cover.html",
+   "title": "Cover",
+   "class": "cover dark"
+  },
+  {
+   "src": "pages/02-overview.html",
+   "title": "Four parts, three paths"
+  },
+  {
+   "src": "pages/03-ai-basics.html",
+   "title": "Six things to know",
+   "section": "1 · How AI works"
+  },
+  {
+   "src": "pages/04-prompting.html",
+   "title": "Prompting techniques",
+   "section": "2 · Prompting"
+  },
+  {
+   "src": "pages/05-what-claude-loads.html",
+   "title": "What Claude loads",
+   "section": "3 · Claude’s building blocks"
+  },
+  {
+   "src": "pages/06-building-blocks.html",
+   "title": "Six building blocks",
+   "section": "3 · Claude’s building blocks"
+  },
+  {
+   "src": "pages/07-system-map.html",
+   "title": "How the blocks connect",
+   "section": "3 · Claude’s building blocks"
+  },
+  {
+   "src": "pages/08-safety.html",
+   "title": "Safety settings",
+   "section": "3 · Claude’s building blocks"
+  },
+  {
+   "src": "pages/09-claude-code.html",
+   "title": "Claude Code",
+   "section": "3 · Claude’s building blocks"
+  },
+  {
+   "src": "pages/10-models.html",
+   "title": "Models and fresh facts",
+   "section": "3 · Claude’s building blocks"
+  },
+  {
+   "src": "pages/11-memory-vs-files.html",
+   "title": "Memory vs. files",
+   "section": "4 · Instructions, brief, memory"
+  },
+  {
+   "src": "pages/12-which-source-wins.html",
+   "title": "Which source wins",
+   "section": "4 · Instructions, brief, memory"
+  },
+  {
+   "src": "pages/13-goals-and-criteria.html",
+   "title": "Goals and success criteria",
+   "section": "4 · Instructions, brief, memory"
+  },
+  {
+   "title": "The self-learning WOW loop",
+   "section": "5 · The self-learning WOW loop",
+   "src": "pages/14-loop-overview.html"
+  },
+  {
+   "title": "1 · Capture",
+   "section": "5 · The self-learning WOW loop",
+   "src": "pages/15-capture.html"
+  },
+  {
+   "title": "2 · Route",
+   "section": "5 · The self-learning WOW loop",
+   "src": "pages/16-route.html"
+  },
+  {
+   "title": "3 · Change with approval",
+   "section": "5 · The self-learning WOW loop",
+   "src": "pages/17-change-with-approval.html"
+  },
+  {
+   "title": "4 · Verify and prune",
+   "section": "5 · The self-learning WOW loop",
+   "src": "pages/18-verify-and-prune.html"
+  },
+  {
+   "src": "pages/19-engine-diagram.html",
+   "title": "The engine: the loop at work",
+   "section": "5 · The self-learning WOW loop"
+  },
+  {
+   "src": "pages/20-engine-project.html",
+   "title": "The engine: a Claude Code project",
+   "section": "5 · The self-learning WOW loop",
+   "class": "dark"
+  },
+  {
+   "src": "pages/21-sparring-partner.html",
+   "title": "A sparring partner",
+   "section": "5 · The self-learning WOW loop"
+  },
+  {
+   "src": "pages/22-clean-threads.html",
+   "title": "Clean threads",
+   "section": "5 · The self-learning WOW loop"
+  },
+  {
+   "src": "pages/23-files-hold-the-truth.html",
+   "title": "Files hold the truth",
+   "section": "6 · File management"
+  },
+  {
+   "src": "pages/24-folder-structure.html",
+   "title": "Folder structure",
+   "section": "6 · File management"
+  },
+  {
+   "src": "pages/25-skills.html",
+   "title": "Skills toolbox",
+   "section": "7 · Skills toolbox",
+   "class": "dark"
+  },
+  {
+   "src": "pages/26-skill-overlap.html",
+   "title": "Where skills overlap",
+   "section": "7 · Skills toolbox"
+  },
+  {
+   "src": "pages/27-html-outputs.html",
+   "title": "One format, many outputs",
+   "section": "8 · HTML pages"
+  },
+  {
+   "src": "pages/28-style-x-format.html",
+   "title": "Which skills build what",
+   "section": "8 · HTML pages"
+  },
+  {
+   "src": "pages/29-github-pages.html",
+   "title": "Publish on GitHub Pages",
+   "section": "8 · HTML pages"
+  },
+  {
+   "src": "pages/30-open-points.html",
+   "title": "Open points",
+   "section": "Open points",
+   "class": "dark"
+  }
+ ],
+ "not_carried_over": []
+}

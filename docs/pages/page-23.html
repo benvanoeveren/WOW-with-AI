@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>How I work with Claude – Files hold the truth</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-mz-role="page" data-index="23" data-total="30" data-shell="../index.html" data-motion="calm" data-cues="pulse" class="mz-layout-canvas">
+<div class="mz-page page-23">
+<div class="pg">
+  <p class="kicker">Guide §6.2 · Part of the self-learning WOW loop</p>
+  <h2 class="title">Files, not chat, hold the truth</h2>
+  <div class="row">
+    <div class="tree" data-in="up">
+      <h3>Mapped project files</h3>
+      <button class="file mz-cue" data-popup="p05-wow">WOW.md<span>How we work with AI, under ~1,000 words</span></button>
+      <button class="file mz-cue" data-popup="p05-brief">[PROJECT_BRIEF].md<span>Scope, vision, strategy · stable</span></button>
+      <button class="file mz-cue" data-popup="p05-ops">[PROJECT_OPS].md<span>Model, network, operations · iterative</span></button>
+      <button class="file ignored" data-tip="Ignored unless explicitly requested">Raw notes, PDFs, images, unmapped files</button>
+    </div>
+    <div class="folder-side">
+      <p class="hint">Click a file, or open a rule.</p>
+      <div class="mz-accordion" data-single>
+        <div class="mz-acc-item mz-open"><button class="mz-acc-head">Read only what the topic needs</button><div class="mz-acc-body"><p>“Consult only the living .md file(s) mapped to the active topic.” The file map stops Claude scanning every file on every turn, saving input tokens (setup §2.a).</p></div></div>
+        <div class="mz-acc-item"><button class="mz-acc-head">Edit in place, with approval</button><div class="mz-acc-body"><p>“Never silently overwrite, create, or split files. Flag contradictions in chat and ask approval before editing.” Update in place with a vX.Y header, never filename_v2.md (setup §2.b).</p></div></div>
+        <div class="mz-acc-item"><button class="mz-acc-head">Decisions live in files, not threads</button><div class="mz-acc-body"><p>Store finalised decisions in the mapped files rather than cross-linking threads, so every new thread inherits the latest state automatically (setup §2.1.a).</p></div></div>
+        <div class="mz-acc-item"><button class="mz-acc-head">WOW.md stays short and separate</button><div class="mz-acc-body"><p>Updates only at task end, as a chat diff, under ~1,000 words. Kept apart from project rules so it remains a shareable guide to how we collaborate (setup §2.c, setup §2.1.b).</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mz-popup" id="p05-wow" data-title="WOW.md" data-size="s"><p>High-level AI Way of Working playbook for this project. Updated through the running-wow-retros skill at the end of a task, capped at ~1,000 words so it holds reusable habits, not a log.</p></div>
+<div class="mz-popup" id="p05-brief" data-title="[PROJECT_BRIEF].md" data-size="s"><p>Core scope, vision and strategy. The stable file. The name in brackets is a slot I fill in per project.</p></div>
+<div class="mz-popup" id="p05-ops" data-title="[PROJECT_OPS].md" data-size="s"><p>Business model, network and operations. The iterative file that changes most. Also a fill-in slot per project.</p></div>
+</div>
+<script src="../controls.js"></script>
+</body>
+</html>

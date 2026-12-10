@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>How I work with Claude – Publish on GitHub Pages</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-mz-role="page" data-index="29" data-total="30" data-shell="../index.html" data-motion="calm" data-cues="pulse" class="mz-layout-canvas">
+<div class="mz-page page-29">
+<div class="pg">
+  <p class="kicker">Guide §8.1–8.6 · Publish (Dutch how-to in the guide)</p>
+  <h2 class="title">From a Mac folder to a website in five steps</h2>
+  <div class="steps" id="p24-steps">
+    <button class="step on" data-step="1">1 · Folder</button><button class="step" data-step="2">2 · Git</button><button class="step" data-step="3">3 · GitHub</button><button class="step" data-step="4">4 · Pages</button><button class="step" data-step="5">5 · Update</button>
+  </div>
+  <div class="stepdetail" id="p24-detail">
+    <div class="sd on" data-step="1"><p>Put the structuring-html source folder in <code>docs/</code>, make sure <code>docs/index.html</code> exists, add an empty <code>docs/.nojekyll</code>, open the project in IntelliJ IDEA.</p></div>
+    <div class="sd" data-step="2"><p>In the IntelliJ terminal: <code>git init</code>, <code>git add .</code>, <code>git commit -m "Initial commit"</code>.</p></div>
+    <div class="sd" data-step="3"><p>Create an empty repository, personal or under SaxionAMI, then <code>git remote add origin …</code> and <code>git push -u origin main</code>. Never <code>--force</code>.</p></div>
+    <div class="sd" data-step="4"><p>Settings → Pages → Deploy from a branch → <code>main</code>, <code>/docs</code>. Check the deployment under Actions.</p></div>
+    <div class="sd" data-step="5"><p><code>git add .</code>, <code>git commit</code>, <code>git push</code>: Pages republishes.</p></div>
+  </div>
+  <p class="why">A Pages site is public, even from a private repository. Check for tokens, personal data and images without rights first (GitHub Docs, consulted 2026-12-05).</p>
+</div>
+</div>
+<script src="../controls.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<div class="pg">
+  <p class="kicker">Guide §3.1 · How Claude works</p>
+  <h2 class="title">What Claude loads, and when</h2>
+  <p class="lead">Everything that is always loaded costs tokens in every message. That is why the config stays lean and this guide is not loaded into projects.</p>
+  <div class="loadcols">
+    <div class="loadcol always" data-in="up"><h3>Always in context</h3>
+      <p class="li" data-tip="My personal rules, the same in every chat (setup §1)">General instructions</p>
+      <p class="li" data-tip="Rules and file map for one project (setup §2)">Project instructions</p>
+      <p class="li" data-tip="Loaded in full while under the context limit (Anthropic, updated 2026-10-30)">Project files, when small</p>
+      <p class="li" data-tip="About 100 tokens each: only name and description (setup §3.a)">Skill names + descriptions</p>
+    </div>
+    <div class="loadcol ondemand" data-in="up" data-delay="120"><h3>Loaded on demand</h3>
+      <p class="li" data-tip="The full skill loads only when a task matches its description">Full skills, with templates and logos</p>
+      <p class="li" data-tip="Near the context limit, Claude searches project knowledge and fetches only relevant parts (RAG)">Project files, when large</p>
+      <p class="li" data-tip="Pages, decks and documents Claude builds on request">Artifacts</p>
+      <p class="li" data-tip="Access to other apps, used when a task needs them; none in use yet (setup §6)">Connectors</p>
+    </div>
+    <div class="loadcol bg" data-in="up" data-delay="240"><h3>In the background</h3>
+      <p class="li" data-tip="Preferences picked up over time; never the home of a decision (setup §2.2)">Memory</p>
+    </div>
+  </div>
+  <p class="why">Rule of thumb: “Projects say here’s what you need to know. Skills say here’s how to do things.” (Anthropic, Skills explained, 2026-03-05)</p>
+</div>

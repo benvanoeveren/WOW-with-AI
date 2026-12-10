@@ -1,0 +1,17 @@
+<div class="pg">
+  <p class="kicker">Guide §5.1 · The engine behind the loop</p>
+  <h2 class="title">The engine: run your AI setup as a Claude Code project</h2>
+  <p class="lead">I keep this setup in a Claude Code project, a project type I found by accident. It turns using AI into a loop that improves itself, and I recommend it to every colleague.</p>
+  <div class="grid4">
+    <button class="card part mz-cue" data-popup="p04-coord" data-in="up"><p class="tag">5.1.a</p><h3>Coordinator</h3><p>One project chat that scopes, splits and follows up.</p></button>
+    <button class="card part mz-cue" data-popup="p04-threads" data-in="up" data-delay="100"><p class="tag">5.1.b</p><h3>Threads</h3><p>Each piece of work runs in parallel, with full tools.</p></button>
+    <button class="card part mz-cue" data-popup="p04-memory" data-in="up" data-delay="200"><p class="tag">5.1.c</p><h3>Project memory</h3><p>Shared by every thread, so nothing is re-explained.</p></button>
+    <button class="card part mz-cue" data-popup="p04-rules" data-in="up" data-delay="300"><p class="tag">5.1.d</p><h3>Instructions + library</h3><p>Standing rules for every thread; outputs stay findable.</p></button>
+  </div>
+  <p class="hint"><a class="mz-button" data-goto="19">See the engine at work on page 19 →</a></p>
+  <p class="why">Why: the setup stays current without tracking releases, and every decision is versioned. <span data-tip="Beta, first on Pro/Max with Claude Code cloud sessions; parallel threads use plan limits faster; threads run in the cloud only (Anthropic launch post, 2026-09-17). Availability may have widened since: GUESS.">Caveats</span></p>
+</div>
+<div class="mz-popup" id="p04-coord" data-title="Coordinator" data-size="s"><p>You state a goal in the project chat. Claude scopes it, splits it into threads, follows up, and asks you for decisions with button cards.</p></div>
+<div class="mz-popup" id="p04-threads" data-title="Threads" data-size="s"><p>Each piece of work runs as its own cloud session, in parallel, with full tools and the shared project files.</p></div>
+<div class="mz-popup" id="p04-memory" data-title="Project memory" data-size="s"><p>Every thread reads and adds to one shared memory: decisions, preferences, who to ask. Decisions themselves still live in versioned files (setup §2.2).</p></div>
+<div class="mz-popup" id="p04-rules" data-title="Instructions and library" data-size="s"><p>Project instructions apply to every new thread, so a lesson written there is followed from then on. Files you add and pages Claude makes stay in the library.</p></div>

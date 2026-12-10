@@ -1,0 +1,14 @@
+<div class="pg">
+  <p class="kicker">Guide §1 · How AI works, in brief</p>
+  <h2 class="title">Six things to know before you start</h2>
+  <p class="hint">Click a card for the detail and its source (Anthropic docs, consulted 2026-12-05).</p>
+  <div class="flipgrid">
+    <div class="mz-flip"><div class="mz-flip-front"><h3>It predicts text</h3><p class="badge guess">Background</p></div><div class="mz-flip-back"><p>A language model is trained on a large body of text and writes its answer step by step. It does not look facts up unless you give it a tool: search, files or connectors.</p></div></div>
+    <div class="mz-flip"><div class="mz-flip-front"><h3>Context = working memory</h3><p class="badge ok">Verified</p></div><div class="mz-flip-back"><p>Everything Claude can use, including its own answer, sits in one context window: instructions, files, conversation, tool results. Every turn adds to it. Source: Anthropic, Context windows.</p></div></div>
+    <div class="mz-flip"><div class="mz-flip-front"><h3>More is not better</h3><p class="badge ok">Verified</p></div><div class="mz-flip-back"><p>“As token count grows, accuracy and recall degrade.” Curating what is in context matters as much as its size. That is why my config is lean. Source: Anthropic, Context windows.</p></div></div>
+    <div class="mz-flip"><div class="mz-flip-front"><h3>It can be confidently wrong</h3><p class="badge ok">Verified</p></div><div class="mz-flip-back"><p>Hallucination: text that is “factually incorrect or inconsistent with the given context”. Mitigations reduce it but “don’t eliminate them entirely”. Source: Anthropic, Reduce hallucinations.</p></div></div>
+    <div class="mz-flip"><div class="mz-flip-front"><h3>Its knowledge has a date</h3><p class="badge guess">Background</p></div><div class="mz-flip-back"><p>A model knows its training data up to a cutoff. Newer facts need search; my Freshness rule makes that the default (setup §8).</p></div></div>
+    <div class="mz-flip"><div class="mz-flip-front"><h3>You stay responsible</h3><p class="badge ok">Verified</p></div><div class="mz-flip-back"><p>AI Fluency’s 4Ds: Delegation, Description, Discernment, Diligence. Prompting (ch. 4) is Description; checking the output (ch. 3) is Discernment. Source: Dakan, Feller &amp; Anthropic, 2025.</p></div></div>
+  </div>
+  <p class="why">Why this chapter: every rule in this guide follows from one of these six facts.</p>
+</div>

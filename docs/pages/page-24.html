@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>How I work with Claude – Folder structure</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-mz-role="page" data-index="24" data-total="30" data-shell="../index.html" data-motion="calm" data-cues="pulse" class="mz-layout-canvas">
+<div class="mz-page page-24">
+<div class="pg">
+  <p class="kicker">Guide §6.1 and §6.2.e · Folder structure</p>
+  <h2 class="title">Same files, two places to keep them</h2>
+  <p class="hint">Left: the template every project starts from. Right: this AI-setup project, where the project itself is the setup. Click a file.</p>
+  <div class="row">
+    <div class="tree" data-in="up">
+      <h3>&lt;project&gt;/ · template</h3>
+      <button class="file mz-cue" data-popup="p19-claude">claude/<span>PROJECT_BRIEF.md · PROJECT_OPS.md · WOW.md</span></button>
+      <button class="file mz-cue" data-popup="p19-logos">logos/<span>Partner logos; own logos sit in the style skill</span></button>
+      <button class="file mz-cue" data-popup="p19-out">templates/ · presentations/<span>Report templates, HTML reviews and decks</span></button>
+      <button class="file ignored" data-tip="Content of the project itself: ignored unless mapped">Raw notes, PDFs, images</button>
+    </div>
+    <div class="tree" data-in="up" data-delay="120">
+      <h3>AI-setup project · root</h3>
+      <button class="file mz-cue" data-popup="p19-root">PROJECT_BRIEF.md · WOW.md<span>Same files, at the root: the whole project is context</span></button>
+      <button class="file mz-cue" data-popup="p19-setup">claude_setup.md · setup/<span>Lean config + paste-ready blocks</span></button>
+      <button class="file mz-cue" data-popup="p19-guide">claude_wow_guide.md · presentations/<span>The guide and this deck</span></button>
+      <button class="file mz-cue" data-popup="p19-skills">skills/ · drafts/<span>Skill sources with evals.md · drafts awaiting approval</span></button>
+      <button class="file mz-cue" data-popup="p19-history">history/<span>CHANGELOG.md for the whole project + the one v1.0 backup</span></button>
+    </div>
+  </div>
+  <p class="why">The file map in the project instructions names every living file once, wherever it sits. Research projects add research question and funding to the brief (setting-up-research-projects).</p>
+</div>
+<div class="mz-popup" id="p19-claude" data-title="claude/" data-size="m"><p><b>PROJECT_BRIEF.md</b>: goal, scope, out of scope, done, owner. Stable; every project has one.</p><p><b>PROJECT_OPS.md</b>: stakeholders, partners, planning. Changes often.</p><p><b>WOW.md</b>: how we work with AI here, kept by running-wow-retros.</p></div>
+<div class="mz-popup" id="p19-logos" data-title="logos/" data-size="s"><p>Partner logos named after the partner. Our own logos come from the style skill, never from this folder.</p></div>
+<div class="mz-popup" id="p19-out" data-title="templates/ and presentations/" data-size="s"><p>Report templates this project uses, and the HTML review pages and decks made for it.</p></div>
+<div class="mz-popup" id="p19-root" data-title="Why the root here?" data-size="s"><p>In a normal project the context files sit apart from content in claude/. In my AI-setup project there is no other content, so they sit at the root (guide §6.2.e).</p></div>
+<div class="mz-popup" id="p19-setup" data-title="claude_setup.md and setup/" data-size="s"><p>The config explains the why by § ID; setup/ holds the blocks you paste into Claude settings and project instructions.</p></div>
+<div class="mz-popup" id="p19-guide" data-title="Guide and deck" data-size="s"><p>The guide explains, never copies rules. This deck mirrors its chapters 1:1.</p></div>
+<div class="mz-popup" id="p19-history" data-title="history/" data-size="s"><p>CHANGELOG.md logs every version of every live file, newest first. claude_setup_v1.0.md is the only backup kept. Neither is loaded as context.</p></div>
+<div class="mz-popup" id="p19-skills" data-title="skills/ and drafts/" data-size="s"><p>skills/ keeps each SKILL.md plus the tests in evals.md. drafts/ holds proposed changes until I approve them; approved drafts are deleted.</p></div>
+</div>
+<script src="../controls.js"></script>
+</body>
+</html>

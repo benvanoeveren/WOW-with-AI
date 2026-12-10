@@ -1,0 +1,30 @@
+<div class="pg">
+  <p class="kicker">Guide §7.a · Skill routing</p>
+  <h2 class="title">Where skills overlap, and who wins</h2>
+  <p class="hint">Overlap is where Claude can pick the wrong skill. Click a pair to see the rule that decides.</p>
+  <div class="overlap">
+    <button class="ov mz-cue" data-popup="p21-style"><span class="a">applying-saxion-style</span><span class="x">×</span><span class="b">move-style</span><span class="w">Both style visual output</span></button>
+    <button class="ov mz-cue" data-popup="p21-deck"><span class="a">building-interactive-magazines</span><span class="x">×</span><span class="b">building-html-presentations</span><span class="w">Both turn a deck into HTML</span></button>
+    <button class="ov mz-cue" data-popup="p21-html"><span class="a">structuring-html</span><span class="x">×</span><span class="b">every format skill</span><span class="w">Folder and delivery of any HTML</span></button>
+    <button class="ov mz-cue" data-popup="p21-scope"><span class="a">scoping-threads</span><span class="x">×</span><span class="b">setting-up-ai-projects</span><span class="w">Both set a goal and scope</span></button>
+    <button class="ov mz-cue" data-popup="p21-brief"><span class="a">setting-up-ai-projects</span><span class="x">×</span><span class="b">maintaining-project-context</span><span class="w">Both touch the brief</span></button>
+    <button class="ov mz-cue" data-popup="p21-wow"><span class="a">maintaining-project-context</span><span class="x">×</span><span class="b">running-wow-retros</span><span class="w">Both touch project .md files</span></button>
+    <button class="ov mz-cue" data-popup="p21-drift"><span class="a">maintaining-project-context</span><span class="x">×</span><span class="b">structuring-html</span><span class="w">Both touch the deck</span></button>
+    <button class="ov mz-cue" data-popup="p21-dec"><span class="a">structuring-decisions</span><span class="x">×</span><span class="b">engineering:architecture</span><span class="w">Both weigh options</span></button>
+    <button class="ov mz-cue" data-popup="p21-imp-fmt"><span class="a">improving-presentations</span><span class="x">×</span><span class="b">format skills</span><span class="w">Both touch deck structure</span></button>
+    <button class="ov mz-cue" data-popup="p21-imp-ctx"><span class="a">improving-presentations</span><span class="x">×</span><span class="b">maintaining-project-context</span><span class="w">Both review the deck</span></button>
+    <button class="ov mz-cue" data-popup="p21-imp-style"><span class="a">improving-presentations</span><span class="x">×</span><span class="b">style skills</span><span class="w">Look &amp; layout lens</span></button>
+  </div>
+  <p class="why">Fewer, sharper skills route better: a new skill must name what it does not do. Routing is tested in skills/evals.md.</p>
+</div>
+<div class="mz-popup" id="p21-style" data-title="Style: Saxion or MOVE" data-size="s"><p>MOVE-hub work → move-style. Everything else → applying-saxion-style. Each description names the hand-off. Verified: each loads on its own trigger.</p></div>
+<div class="mz-popup" id="p21-deck" data-title="Magazine or presentation" data-size="s"><p>Clickable reading with popups and tabs → magazine. Click-through show with build steps and presenter view → presentation.</p></div>
+<div class="mz-popup" id="p21-html" data-title="structuring-html with every format" data-size="s"><p>Not a competitor: it sets the source folder and the single shareable file, never the content. Hypothesis: it loads alongside the format skill (skill dependencies are not natively managed; tested in evals).</p></div>
+<div class="mz-popup" id="p21-scope" data-title="Thread or project" data-size="s"><p>One thread → scoping-threads. The whole Claude project, with brief and project instructions → setting-up-ai-projects, which reuses the thread steps.</p></div>
+<div class="mz-popup" id="p21-brief" data-title="Create or check" data-size="s"><p>Creating or changing the project brief → setting-up-ai-projects. Checking or splitting existing files → maintaining-project-context.</p></div>
+<div class="mz-popup" id="p21-wow" data-title="WOW.md has one owner" data-size="s"><p>maintaining-project-context audits the mapped files but leaves WOW.md alone; only running-wow-retros proposes changes to it.</p></div>
+<div class="mz-popup" id="p21-dec" data-title="Decision or ADR" data-size="s"><p>A technology choice recorded as an architecture decision record → engineering:architecture. Any other ambiguous decision, strategy or roadmap → structuring-decisions.</p></div>
+<div class="mz-popup" id="p21-imp-fmt" data-title="Convert or improve" data-size="s"><p>Format skills convert faithfully; improving-presentations proposes changes, and the format skill applies them after approval.</p></div>
+<div class="mz-popup" id="p21-imp-ctx" data-title="Facts or story" data-size="s"><p>Facts in the deck vs. the docs (deck drift) → maintaining-project-context. Story, navigation and look → improving-presentations.</p></div>
+<div class="mz-popup" id="p21-imp-style" data-title="Define or check the look" data-size="s"><p>The style skill defines the look; the Look &amp; layout lens only checks the deck against it.</p></div>
+<div class="mz-popup" id="p21-drift" data-title="Audit or build" data-size="s"><p>The audit finds deck drift and proposes; the build skills change and rebuild.</p></div>

@@ -1,0 +1,54 @@
+<div class="pg">
+  <p class="kicker">Guide §7 · Skills toolbox</p>
+  <h2 class="title">Skills in three groups: Method, Output, Domain</h2>
+  <div class="row">
+    <div class="card skillcard" data-in="up"><p class="tag">running-wow-retros · setup §3.1</p><h3>Learn from each thread</h3><p>At the end of a task, turns what worked into a proposed WOW.md diff: at most 3 patterns, each backed by something that happened in the session, file kept under 1,000 words. An empty retro is a valid result.</p>
+      <div class="btns"><button class="mz-button" data-popup="p08-retro-ex">See an example</button><button class="mz-button" data-drawer="p08-retro-how">How it works</button></div></div>
+    <div class="card skillcard" data-in="up" data-delay="120"><p class="tag">maintaining-project-context · setup §3.2</p><h3>Keep the files lean</h3><p>Audits and splits the living files in claude/: grouped by how often they change, nothing under ~1 kB, split above ~1,500 words. Audits quote both sides of every contradiction.</p>
+      <div class="btns"><button class="mz-button" data-popup="p08-ca-ex">See an example</button><button class="mz-button" data-drawer="p08-ca-how">How it works</button></div></div>
+  </div>
+  <div class="toolbox" data-in="fade" data-delay="240"><p class="tag">Method · keeps the loop running</p>
+    <span class="chip m" data-tip="Learn from each thread (above)">running-wow-retros</span><span class="chip m" data-tip="Keep the files lean (above)">maintaining-project-context</span><span class="chip m" data-tip="Scopes a thread in a few multiple-choice steps: goal, done, in and out of scope">scoping-threads</span><span class="chip m" data-tip="Sets up a Claude project: brief plus paste-ready project instructions">setting-up-ai-projects</span><span class="chip m" data-tip="Ambiguous decisions, strategy and roadmaps: framed, stress-tested recommendation">structuring-decisions</span><span class="chip m" data-tip="Reviews an existing deck or magazine through one lens: content and story, findability, or look and layout">improving-presentations</span>
+  </div>
+  <div class="toolbox"><p class="tag">Output · builds and styles what I make (details in Part D)</p>
+    <span class="chip" data-tip="Every HTML build: edit in a source folder, share one self-contained file">structuring-html</span><span class="chip" data-tip="Concept diagrams and explainer pages as HTML/SVG">building-diagrams</span><span class="chip" data-tip="Deck or report to a clickable offline e-magazine; this deck">building-interactive-magazines</span><span class="chip" data-tip="pptx to an animated offline HTML show">building-html-presentations</span><span class="chip" data-tip="Saxion colours, Arial, thirds and logos; this deck uses it">applying-saxion-style</span>
+  </div>
+  <div class="toolbox"><p class="tag">Domain · my other work, not needed for this setup</p>
+    <span class="chip d" data-tip="MOVE-hub identity; replaces applying-saxion-style there">move-style</span><span class="chip d" data-tip="Sets up the standard research project folder">setting-up-research-projects</span><span class="chip d" data-tip="Research results to a Publinova results card">drafting-publinova-resultatenkaart</span><span class="chip d" data-tip="Candidate: turn material into a chapter outline; becomes a skill after a second real use">identifying-chapters (candidate)</span>
+  </div>
+  <p class="why"><button class="mz-button mz-cue" data-popup="p24-walk">Read a real SKILL.md</button> <a class="mz-button btn-outline" data-goto="26">Where skills overlap →</a> Method skills only propose; nothing is written without my approval. Each idles at <span data-tip="Only name and description sit in context; Anthropic’s docs give ~100 tokens per skill">~100 tokens</span> (setup §3.a) and has <span data-tip="skills/evals.md: trigger, empty result, should-not-trigger and approval-gate tests">3+ tests</span> (setup §3.c).</p>
+</div>
+<div class="mz-popup" id="p08-retro-ex" data-title="running-wow-retros: example output" data-size="m">
+  <p>Session: scope had to be restated twice until a 1-line goal was added.</p>
+<pre>**WOW.md v1.2 → v1.3** · 640 words
+Commit: Add thread-goal habit; merge two scoping entries
+
++ Prompting &amp; Scoping: Open each thread with a 1-line goal;
+  restate it when the topic shifts.
+- Prompting &amp; Scoping: "Be specific in prompts" (merged)
+
+Why: Scope was restated twice before the goal line was added, and not after.</pre>
+</div>
+<div class="mz-drawer" id="p08-retro-how" data-title="running-wow-retros: workflow">
+  <ol><li>Read claude/WOW.md (or propose creating it from the template).</li><li>Pick at most 3 patterns from this session that WOW.md doesn’t cover. None qualify? Say so and stop.</li><li>Merge into an overlapping entry, or add under the best-fit section.</li><li>Count words; prune or merge until under 1,000.</li><li>Present the proposal in chat.</li><li>Write only after explicit approval, bumping the version header.</li></ol>
+  <p><b>Qualifies:</b> reusable tactics such as prompt structures, scoping habits, file rules, tool workflows. <b>Excluded:</b> project facts, decisions, one-off fixes.</p>
+  <p><b>Triggers:</b> a task or thread wraps up, or “retro”, “lessons learned”, “what worked”, “update the WOW”.</p>
+</div>
+<div class="mz-popup" id="p08-ca-ex" data-title="maintaining-project-context: example audit" data-size="m">
+<pre>**Audit: claude/** · 2 files · &lt;date&gt;
+1. [Contradiction] scope.md v1.2 §Markets says "EU only";
+   model.md v1.4 §Pricing assumes US customers. → Ask which is current.
+2. [Overlap] Team roles appear in both scope.md and ops.md.
+   → Keep in ops.md, link from scope.md.
+3. [Header] ops.md has no vX.Y header. → Add v1.0.</pre>
+</div>
+<div class="mz-drawer" id="p08-ca-how" data-title="maintaining-project-context: three modes">
+  <p><b>First setup</b> (instructions, brief, file map) moved to setting-up-ai-projects.</p>
+  <p><b>Audit:</b> read every mapped file; check contradictions, duplicated content, missing or stale vX.Y headers and placeholders; report most serious first.</p>
+  <p><b>Split:</b> flag files over ~1,500 words or mixing stable and changing content; propose new files and the updated map.</p>
+  <p><b>Out of scope:</b> WOW.md (running-wow-retros’s job), raw notes, PDFs, images, unmapped files.</p>
+</div>
+<div class="mz-popup" id="p24-walk" data-title="How a SKILL.md is built" data-size="l">
+  <!-- embedded tool: tools/code-walkthrough/ (mode #skill; see its README) -->
+  <iframe class="walk-embed" src="tools/code-walkthrough/index.html#skill" title="Walkthrough: how a SKILL.md is built" loading="lazy"></iframe>
+</div>

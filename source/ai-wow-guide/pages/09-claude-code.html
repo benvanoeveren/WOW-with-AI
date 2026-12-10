@@ -1,0 +1,17 @@
+<div class="pg">
+  <p class="kicker">§5 · Claude Code &amp; CLAUDE.md</p>
+  <h2 class="title">Claude Code reads CLAUDE.md, not this doc</h2>
+  <p class="lead">I use Claude Code on the web: each session runs on a fresh clone of the repo, so only what is in the repo or the cloud environment loads.</p>
+  <div class="mz-tabs">
+    <div class="mz-tablist">
+      <button class="mz-tab" data-tab="p10-a">Project rules</button>
+      <button class="mz-tab" data-tab="p10-b">Personal rules</button>
+      <button class="mz-tab" data-tab="p10-c">Skills</button>
+      <button class="mz-tab" data-tab="p10-d">Size &amp; limits</button>
+    </div>
+    <div class="mz-tabpanel" id="p10-a"><div class="tabbody"><div class="rule"><p class="tag">§5.a</p><p>Commit a CLAUDE.md at the repo root: the equivalent of Project Instructions. Run /init to generate one, then trim to what Claude can’t discover from the code.</p></div><div class="side"><h3>Why</h3><p>Coding sessions don’t see claude.ai instructions. Rules that matter must be mirrored here.</p></div></div></div>
+    <div class="mz-tabpanel" id="p10-b"><div class="tabbody"><div class="rule"><p class="tag">§5.b, §5.f</p><p>A local ~/.claude/CLAUDE.md does not reach web sessions. Write it from a cloud-environment setup script, or put the rules in the repo’s CLAUDE.md.</p></div><div class="side"><h3>Later, on desktop/CLI</h3><p>~/.claude/ on my machine then applies to every repo; ./CLAUDE.local.md holds personal project notes.</p></div></div></div>
+    <div class="mz-tabpanel" id="p10-c"><div class="tabbody"><div class="rule"><p class="tag">§5.c</p><p>Web sessions load skills enabled on claude.ai, so upload running-wow-retros and maintaining-project-context there once. Repo-specific skills go in .claude/skills/ and are committed.</p></div><div class="side"><h3>Remember</h3><p>Skills don’t sync across surfaces (§3.b).</p></div></div></div>
+    <div class="mz-tabpanel" id="p10-d"><div class="tabbody"><div class="rule"><p class="tag">§5.d–e</p><p>Keep each CLAUDE.md under ~200 lines; @path imports organise but don’t reduce cost. Use .claude/rules/ with paths: for rules that apply to part of a repo.</p></div><div class="side"><h3>Guidance, not a lock</h3><p>CLAUDE.md is context. To block something, use permission settings or a hook.</p></div></div></div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<div class="pg">
+  <p class="kicker">Guide §4 · Setup §2.2 · Source precedence</p>
+  <h2 class="title">When sources disagree, order decides</h2>
+  <p class="hint">Hover a source for details. Strongest on the left.</p>
+  <h3 class="chainlabel">Facts and decisions</h3>
+  <div class="chain">
+    <div class="pill top" tabindex="0" data-tip="Wins for this thread only, until it is written to a file">Current chat</div>
+    <svg class="arr" viewBox="0 0 34 24" aria-hidden="true"><path d="M2 12h24M18 4l8 8-8 8" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+    <div class="pill" tabindex="0" data-tip="The living .md file mapped to the active topic">Mapped project file</div>
+    <svg class="arr" viewBox="0 0 34 24" aria-hidden="true"><path d="M2 12h24M18 4l8 8-8 8" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+    <div class="pill" tabindex="0" data-tip="Memory scoped to this project">Project memory</div>
+    <svg class="arr" viewBox="0 0 34 24" aria-hidden="true"><path d="M2 12h24M18 4l8 8-8 8" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+    <div class="pill" tabindex="0" data-tip="Memory that carries across projects">Account memory</div>
+    <svg class="arr" viewBox="0 0 34 24" aria-hidden="true"><path d="M2 12h24M18 4l8 8-8 8" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+    <div class="pill" tabindex="0" data-tip="Searching past chats: the weakest source">Chat-history search</div>
+  </div>
+  <p class="note">A statement in the current chat applies to this thread only until it is written to a file. <span class="badge maybe" data-tip="Anthropic documents what each layer loads, but no single precedence order across them (searched 2026-12-05). This order is my rule, setup §2.2.">My rule, not Anthropic’s</span></p>
+  <h3 class="chainlabel">Behaviour and rules</h3>
+  <div class="chain">
+    <div class="pill top" tabindex="0" data-tip="This project’s instructions">Project instructions</div>
+    <svg class="arr" viewBox="0 0 34 24" aria-hidden="true"><path d="M2 12h24M18 4l8 8-8 8" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+    <div class="pill" tabindex="0" data-tip="The account-wide rules from §1">General instructions</div>
+    <svg class="arr" viewBox="0 0 34 24" aria-hidden="true"><path d="M2 12h24M18 4l8 8-8 8" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+    <div class="pill" tabindex="0" data-tip="Memory never overrides written instructions">Anything in memory</div>
+  </div>
+  <div class="actions"><button class="mz-button mz-cue" data-popup="p07-conflict">What happens on a conflict?</button></div>
+</div>
+<div class="mz-popup" id="p07-conflict" data-title="Handling a conflict" data-size="m">
+  <p>“Act on the higher source, flag the mismatch in chat in one line, and propose either a file diff (if memory is newer and looks like a real decision) or a memory correction. Don’t edit either without approval.”</p>
+  <p><b>Example:</b> memory says the project targets the US, the mapped file says EU only. Claude works with EU only, flags the mismatch in one line, and asks whether memory or the file is out of date.</p>
+</div>
